@@ -50,7 +50,7 @@ limit 10
 
 <details><summary>Answer</summary>
 
-A high handover share (30% or more in the dashboard rule) means the seller sent the parcel late: packing or pickup. A low share with long carrier days points at the carrier. Low on both points at the promised date. Write down which of the top 10 sellers falls in which group.
+Overall, 22.3% of late orders were handed over after the seller's shipping limit, and late orders spend 27.9 days with the carrier against 7.9 for on-time orders. Most of the delay builds up after the handover. Among the top 10 sellers, only 7c67e144 (34.8%) is mainly a seller problem. The other nine are under 11%.
 </details>
 
 ## Case 4: What does a late order cost in review score?
