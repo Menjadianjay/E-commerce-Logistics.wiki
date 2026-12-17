@@ -36,7 +36,22 @@ Alagoas has a 21.3% late rate (85 of 399 orders). SP to AL is 23.7% on 257 order
 
 ## Case 3: Is it the seller or the carrier?
 
-**Look at:** the handover late share and the carrier days on the Root cause page.
+**Question:** when an order is late, did the seller hand it over late, or did it get late on the way?
+
+**Look at:** the Root cause page (handover late tile, average days per stage) and the Action list page (the sellers whose handover is the problem).
+
+**Check it with SQL.** First, where do the days go?
+
+```sql
+select on_time_or_late,
+       round(avg(approval_days), 1) as approval,
+       round(avg(seller_dispatch_days), 1) as seller,
+       round(avg(carrier_days), 1) as carrier
+from `<project>.<dataset>.dash_orders`
+group by on_time_or_late
+```
+
+Then, which sellers hand over late most often? (At least 20 late orders, so small samples don't mislead.)
 
 ```sql
 select seller_label,
@@ -44,13 +59,22 @@ select seller_label,
        round(safe_divide(sum(late_handover_flag), sum(late_flag)) * 100, 1) as handover_late_pct
 from `<project>.<dataset>.dash_orders`
 group by seller_label
+having sum(late_flag) >= 20
+   and safe_divide(sum(late_handover_flag), sum(late_flag)) >= 0.30
 order by late_orders desc
-limit 10
 ```
 
 <details><summary>Answer</summary>
 
-Overall, 22.3% of late orders were handed over after the seller's shipping limit, and late orders spend 27.9 days with the carrier against 7.9 for on-time orders, so most of the delay builds up after the handover. A few sellers are the exception. Among the 20 sellers with the most late orders, four handed over late on 30% or more of their late orders (7c67e144, 1025f0e2, 81602554 and 06a2c3af). A table sorted by late orders hides them, so check the handover share too.
+**Mostly the carrier stage, with a small group of sellers as the exception.**
+
+- 22.3% of late orders (1,461 of 6,547) were handed to the carrier after the seller's shipping limit. The other 78% were handed over on time and were still late.
+- Late orders take about 23 more days than on-time orders, and about 20 of them are with the carrier (27.9 days against 7.9). The seller stage adds 2.9 (5.4 against 2.5) and approval adds 0.1.
+- 12 sellers with at least 20 late orders handed over late on 30% or more of them, for example São Luís-MA (89.2%), Maringá-PR (90.5%) and Foz do Iguaçu-PR (22 of 22). Together they cause 7.6% of all late orders and 21% of all orders handed over late.
+- A table sorted by late orders hides them: only one of the 10 sellers with the most late orders (7c67e144, 34.8%) is mainly a seller problem. Check the handover share too.
+
+> [!NOTE]
+> This shows where the delay builds up, not why. Carrier days include distance, and the worst states are far from São Paulo, so the data cannot separate a slow carrier from a long route.
 </details>
 
 ## Case 4: What does a late order cost in review score?
