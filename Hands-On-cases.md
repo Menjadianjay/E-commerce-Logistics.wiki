@@ -50,7 +50,7 @@ limit 10
 
 <details><summary>Answer</summary>
 
-Overall, 22.3% of late orders were handed over after the seller's shipping limit, and late orders spend 27.9 days with the carrier against 7.9 for on-time orders. Most of the delay builds up after the handover. Among the top 10 sellers, only 7c67e144 (34.8%) is mainly a seller problem. The other nine are under 11%.
+Overall, 22.3% of late orders were handed over after the seller's shipping limit, and late orders spend 27.9 days with the carrier against 7.9 for on-time orders, so most of the delay builds up after the handover. A few sellers are the exception. Among the 20 sellers with the most late orders, four handed over late on 30% or more of their late orders (7c67e144, 1025f0e2, 81602554 and 06a2c3af). A table sorted by late orders hides them, so check the handover share too.
 </details>
 
 ## Case 4: What does a late order cost in review score?
