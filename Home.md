@@ -32,5 +32,3 @@ Page | What you will find
 <li>Small groups can show extreme rates. The tables hide sellers and routes with fewer than 30 orders.</li>
 <li>Stage times are in whole days, so averages are approximate.</li>
 </ul>
-<h2>Questions or errors</h2>
-<p>Open an <a href="https://claude.ai/issues">issue</a> in this repository.</p></body></html>
